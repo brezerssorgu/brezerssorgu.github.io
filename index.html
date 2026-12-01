@@ -8,8 +8,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
   html, body { height: 100%; overflow-x: hidden; }
   body { background: #05080f; color: #e6e6e6; --accent: #2196f3; --accent2: #1976d2; --accent-light: #64b5f6; }
-  
-  /* TEMALAR */
+
   body.theme-green { --accent: #4caf50; --accent2: #2e7d32; --accent-light: #81c784; }
   body.theme-purple { --accent: #9c27b0; --accent2: #6a1b9a; --accent-light: #ce93d8; }
   body.theme-matrix { --accent: #00ff41; --accent2: #008f11; --accent-light: #b3ffb3; }
@@ -132,7 +131,6 @@
   .query-box button.btn-query { padding: 12px 32px; background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; border: none; border-radius: 9px; font-size: 14px; cursor: pointer; font-weight: 600; letter-spacing: 1px; transition: .2s; display: inline-flex; align-items: center; gap: 8px; }
   .query-box button.btn-query:hover { opacity: 0.9; box-shadow: 0 0 15px var(--accent); }
   .query-box button.btn-query:disabled { background: #374151; cursor: not-allowed; }
-  .bulk-note { color: #ffc107; font-size: 12px; margin-bottom: 10px; }
 
   .result-actions { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .result-actions button { padding: 7px 14px; border-radius: 7px; background: rgba(17, 24, 39, 0.8); border: 1px solid rgba(31, 42, 68, 0.9); color: #b8c4d4; font-size: 12px; cursor: pointer; transition: .15s; }
@@ -151,9 +149,6 @@
   .result-card { background: rgba(11, 18, 30, 0.9); border: 1px solid rgba(33, 150, 243, 0.12); border-radius: 10px; padding: 14px 16px; }
   .result-card .k { color: #8a94a6; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
   .result-card .v { color: #e6e6e6; font-size: 14px; word-break: break-word; }
-  .vesika-wrap { text-align: center; padding: 10px; }
-  .vesika-wrap img { max-width: 100%; max-height: 480px; border-radius: 10px; border: 2px solid rgba(33, 150, 243, 0.3); box-shadow: 0 0 30px rgba(33,150,243,.15); }
-  .vesika-tc { color: var(--accent); font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
   
   .loading { color: #ffc107; font-size: 14px; padding: 15px 0; }
   .error-txt { color: #ff5252; font-size: 14px; padding: 12px 0; }
@@ -186,100 +181,6 @@
   .search-in-result { width: 100%; padding: 10px 14px; margin-bottom: 12px; background: rgba(10,15,25,0.9); border: 1px solid rgba(31, 42, 68, 0.9); border-radius: 8px; color: #e6e6e6; font-size: 13px; outline: none; }
   .search-in-result:focus { border-color: var(--accent); }
 
-  /* SLOT MAKİNESİ GÖRSELLERİ */
-  .slot-container {
-    background: linear-gradient(180deg, #2a1a4a 0%, #110922 100%);
-    border: 4px solid #b8860b;
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 0 40px rgba(255, 215, 0, 0.2), inset 0 0 20px rgba(0,0,0,0.8);
-    position: relative;
-    overflow: hidden;
-  }
-  .slot-container::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 100%;
-    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,215,0,0.03) 10px, rgba(255,215,0,0.03) 20px);
-    pointer-events: none;
-  }
-  .slot-grid {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 20px auto; max-width: 600px;
-  }
-  .slot-cell {
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.4) 100%);
-    border: 2px solid rgba(255, 215, 0, 0.4);
-    border-radius: 10px;
-    aspect-ratio: 1;
-    display: flex; align-items: center; justify-content: center;
-    font-size: clamp(24px, 5vw, 48px);
-    text-shadow: 0 0 15px rgba(255,255,255,0.6);
-    transition: transform 0.1s, background 0.3s;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
-  }
-  .slot-cell.win {
-    background: radial-gradient(circle, rgba(255,215,0,0.6) 0%, rgba(255,140,0,0.4) 100%);
-    border-color: #ffd700;
-    animation: pulseWin 0.5s infinite alternate;
-    transform: scale(1.1);
-    z-index: 2;
-  }
-  @keyframes pulseWin {
-    from { box-shadow: 0 0 10px #ffd700, inset 0 0 20px #ffd700; }
-    to { box-shadow: 0 0 30px #ffd700, inset 0 0 40px #ffd700; }
-  }
-  .slot-header { text-align: center; margin-bottom: 15px; }
-  .slot-title { font-size: 28px; font-weight: 900; color: #ffd700; text-shadow: 0 0 20px #ff8c00, 2px 2px 4px #000; letter-spacing: 2px; font-family: 'Arial Black', sans-serif; margin: 0; }
-  .slot-multiplier-area { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,215,0,0.2); }
-  .slot-multiplier { font-size: 18px; color: #ffd700; font-weight: 700; text-shadow: 0 0 10px #ff8c00; }
-  .slot-win-msg { font-size: 22px; font-weight: 900; color: #4caf50; text-shadow: 0 0 20px #4caf50; text-align: center; margin-top: 15px; min-height: 30px; }
-  .spin-btn {
-    background: linear-gradient(180deg, #ffd700, #b8860b);
-    color: #000; font-size: 20px; font-weight: 900; letter-spacing: 2px;
-    border: 3px solid #ffed4a; border-radius: 50px;
-    padding: 15px 50px; cursor: pointer; margin-top: 15px;
-    box-shadow: 0 5px 15px rgba(255,215,0,0.4), inset 0 2px 0 rgba(255,255,255,0.5);
-    transition: transform 0.1s, box-shadow 0.1s;
-    text-transform: uppercase;
-  }
-  .spin-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255,215,0,0.6); }
-  .spin-btn:active { transform: scale(0.95); }
-  .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-  /* REAKSİYON TESTİ */
-  .reaction-box { text-align: center; padding: 40px; background: rgba(11, 18, 30, 0.9); border: 2px dashed var(--accent); border-radius: 14px; cursor: pointer; user-select: none; transition: 0.2s; }
-  .reaction-box:hover { background: rgba(33, 150, 243, 0.1); }
-  .reaction-box h2 { font-size: 40px; color: var(--accent); margin-bottom: 10px; }
-
-  /* CC CHECKER GÖRSELLERİ */
-  .cc-card {
-    background: linear-gradient(135deg, #111 0%, #333 100%);
-    border-radius: 15px;
-    padding: 20px;
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    position: relative;
-    margin-bottom: 20px;
-    height: 180px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .cc-card .cc-chip { width: 40px; height: 30px; background: #d4af37; border-radius: 5px; margin-top: 20px; }
-  .cc-card .cc-logo { position: absolute; top: 20px; right: 20px; font-size: 20px; font-weight: 900; font-style: italic; }
-  .cc-card .cc-num { font-size: 20px; letter-spacing: 2px; font-family: 'Courier New', monospace; margin-top: auto; }
-  .cc-card .cc-bottom { display: flex; justify-content: space-between; font-size: 12px; color: #aaa; margin-top: 10px; text-transform: uppercase; }
-  .cc-textarea { width: 100%; height: 120px; background: #1a1a24; color: #4caf50; border: 1px solid #333; border-radius: 8px; padding: 10px; font-family: monospace; resize: none; margin-bottom: 15px; }
-  .cc-btn-group { display: flex; flex-direction: column; gap: 10px; }
-  .cc-btn { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; color: #fff; }
-  .cc-btn-start { background: #00b894; }
-  .cc-btn-stop { background: #d63031; }
-  .cc-btn-clear { background: #0984e3; }
-  .cc-btn:hover { opacity: 0.9; }
-  .cc-live-box { background: #111; border: 1px solid #333; border-radius: 8px; padding: 15px; margin-top: 15px; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 13px; }
-  .cc-live-item { padding: 8px; border-bottom: 1px solid #222; color: #4caf50; }
-  .cc-live-item.err { color: #ff5252; }
-
-  /* --- GÖSTERİŞLİ EFEKTLER --- */
-  #matrixCanvas { position: fixed; inset: 0; z-index: -1; opacity: 0.15; pointer-events: none; }
   #liveTerminal {
     position: fixed; bottom: 20px; right: 20px; width: 320px; height: 200px;
     background: rgba(0, 0, 0, 0.85); border: 1px solid var(--accent);
@@ -328,19 +229,13 @@
 </head>
 <body>
 
-<!-- SİBER YÜKLENİYOR EKRANI -->
 <div id="preloader">
   <h1>BREZERS SYS</h1>
   <div class="bar"><div id="preBar"></div></div>
   <p id="preText">Bağlantı kuruluyor...</p>
 </div>
 
-<!-- MATRIX ARKA PLAN -->
-<canvas id="matrixCanvas"></canvas>
-
-<!-- CANLI TERMİNAL -->
 <div id="liveTerminal"></div>
-
 <div id="bgLayer"></div>
 <div id="mountains">
   <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
@@ -428,42 +323,24 @@
     <button class="menu-item" data-type="tcgsm"><span class="ico">☎️</span> TC → GSM</button>
     <button class="menu-item" data-type="isyeri"><span class="ico">🏢</span> İşyeri</button>
     <button class="menu-item" data-type="adsoyad"><span class="ico">🔎</span> Ad Soyad Arama</button>
-    <button class="menu-item" data-type="eokul"><span class="ico">🎓</span> e-Okul Sorgu</button>
-    <button class="menu-item" data-type="tcpro"><span class="ico">🔍</span> TC Pro Sorgu</button>
-    <button class="menu-item" data-type="tapu"><span class="ico">🏠</span> Tapu Sorgu</button>
-    <button class="menu-item" data-type="vesika"><span class="ico">🖼️</span> Vesika Sorgu</button>
-    <button class="menu-item" data-type="sgk"><span class="ico">🏥</span> SGK Sorgu</button>
-    <button class="menu-item" data-type="logurl"><span class="ico">🌐</span> Log Sorgu</button>
-    <button class="menu-item" data-type="ip"><span class="ico">🌍</span> IP Sorgu</button>
-    <button class="menu-item" data-type="siteapi"><span class="ico">🕵️</span> Site & API Keşfi</button>
-    <button class="menu-item" data-type="iplogger"><span class="ico">🔗</span> IP Logger (Link)</button>
-    <button class="menu-item" data-type="bulk"><span class="ico">📦</span> Toplu Sorgu</button>
-    
-    <div class="menu-title">Canlı İzleme</div>
-    <button class="menu-item" data-type="mobese"><span class="ico">📹</span> Mobese / Kamera</button>
-    
+
     <div class="menu-title">Eğlence</div>
-    <button class="menu-item" data-type="kumarhane"><span class="ico">🎰</span> Kumarhane (Demo)</button>
     <button class="menu-item" data-type="meme"><span class="ico">🍈</span> Meme Sorgu</button>
     <button class="menu-item" data-type="yarak"><span class="ico">🍆</span> Yarak Sorgu</button>
     <button class="menu-item" data-type="am"><span class="ico">🌸</span> Am Sorgu</button>
-    <button class="menu-item" data-type="games"><span class="ico">🎮</span> Mini Oyunlar</button>
-    <button class="menu-item" data-type="reaction"><span class="ico">⚡</span> Reaksiyon Testi</button>
-    <button class="menu-item" data-type="ihbar"><span class="ico">🚨</span> İhbar Sistemi</button>
-
-    <div class="menu-title">Araçlar</div>
-    <button class="menu-item" data-type="ccchecker"><span class="ico">💳</span> Brezers Checker</button>
 
     <div class="menu-title">Kişisel</div>
     <button class="menu-item" data-type="favorites"><span class="ico">⭐</span> Favoriler</button>
     <button class="menu-item" data-type="history"><span class="ico">📜</span> Sorgu Geçmişi</button>
     <button class="menu-item" data-type="profile"><span class="ico">👤</span> Profilim</button>
     <button class="menu-item" data-type="compare"><span class="ico">⚖️</span> Karşılaştır</button>
+
     <div class="menu-title" id="adminMenuTitle" style="display:none;">Admin</div>
     <button class="menu-item" data-type="admin_users" id="adminUsersBtn" style="display:none;"><span class="ico">👥</span> Kullanıcılar</button>
     <button class="menu-item" data-type="admin_logs" id="adminLogsBtn" style="display:none;"><span class="ico">📊</span> Sorgu Logları</button>
     <button class="menu-item" data-type="admin_announce" id="adminAnnounceBtn" style="display:none;"><span class="ico">📢</span> Duyuru</button>
     <button class="menu-item" data-type="admin_maintenance" id="adminMaintBtn" style="display:none;"><span class="ico">🔧</span> Bakım Modu</button>
+
     <div class="menu-title">Ayarlar</div>
     <button class="menu-item" data-type="theme"><span class="ico">🎨</span> Tema</button>
     <button class="menu-item" data-type="devices"><span class="ico">📱</span> Cihazlarım</button>
@@ -498,13 +375,9 @@
 <div id="toastWrap"></div>
 <div class="modal-back" id="modalBack"><div class="modal" id="modalContent"></div></div>
 
-<!-- GİZLİ YOUTUBE OYNATICI -->
-<iframe id="ytPlayer" style="display:none;" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
-
 <script>
-const API_KEY = "Hzrox_1faecd7b086a";
+const API_KEY = "4da91c1264390337ebe7e7261f83edef47e8c99cb077c95f31ec44262225c7e4";
 const API_BASE = "https://searchulp.xyz/api";
-const SOLIDAR_BASE = "https://solidarksystems.alwaysdata.net";
 const DAILY_QUOTA = 100;
 const ADMIN = { email: "hazretirox@gmail.com", passHash: null };
 
@@ -528,18 +401,9 @@ const ENDPOINTS = {
     ],
     path: () => null
   },
-  eokul:  { title: "e-Okul Sorgu", ico: "🎓", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, url: v => `https://apiv2.ajaxsystems.fun/eokul.php?tc=${v.tc}` },
-  tcpro:  { title: "TC Pro Sorgu", ico: "🔍", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, url: v => `https://apiv2.ajaxsystems.fun/tcpro.php?tc=${v.tc}` },
-  tapu:   { title: "Tapu Sorgu",   ico: "🏠", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, url: v => `https://apiv2.ajaxsystems.fun/tapu.php?tc=${v.tc}` },
-  vesika: { title: "Vesika Sorgu", ico: "🖼️", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "vesika", url: v => `${SOLIDAR_BASE}/vesika.php?tc=${v.tc}` },
-  sgk:    { title: "SGK Sorgu",    ico: "🏥", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "sgk", url: v => `${SOLIDAR_BASE}/sgk.php?tc=${v.tc}` },
-  logurl: { title: "Log Sorgu",    ico: "🌐", inputs: [{ id: "url", label: "Domain / URL", placeholder: "ornek.com" }], custom: true, render: "log", url: v => `${SOLIDAR_BASE}/log.php?url=${encodeURIComponent(v.url)}` },
-  ip:     { title: "IP Sorgu",     ico: "🌍", inputs: [{ id: "ip", label: "IP Adresi", placeholder: "örn: 8.8.8.8" }], custom: true, url: v => `https://ipapi.co/${v.ip}/json/` },
-  siteapi:{ title: "Site & API Keşfi", ico: "🕵️", inputs: [{ id: "domain", label: "Site Adresi", placeholder: "örn: exxen.com" }], custom: true, render: "api", url: () => null },
-  iplogger:{ title: "IP Logger (Link)", ico: "🔗", inputs: [{ id: "hedef", label: "Yönlendirilecek Site (örn: exxen.com)", placeholder: "https://" }], custom: true, render: "iplogger", url: () => null },
-  meme:   { title: "Meme Sorgu",   ico: "🍈", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "meme", url: () => null },
-  yarak:  { title: "Yarak Sorgu",  ico: "🍆", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "yarak", url: () => null },
-  am:     { title: "Am Sorgu",     ico: "🌸", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }, { id: "renk", label: "Renk", placeholder: "örn: pembe, kahverengi" }], custom: true, render: "am", url: () => null }
+  meme:   { title: "Meme Sorgu",   ico: "🍈", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "meme" },
+  yarak:  { title: "Yarak Sorgu",  ico: "🍆", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "yarak" },
+  am:     { title: "Am Sorgu",     ico: "🌸", inputs: [{ id: "tc", label: "TC Kimlik No", placeholder: "11 haneli TC" }], custom: true, render: "am" }
 };
 
 function hash(str) {
@@ -580,28 +444,6 @@ function saveQuota(q) { localStorage.setItem("brezers_quota_" + currentUser, JSO
 function getAnnounce() { try { return JSON.parse(localStorage.getItem("brezers_announce") || "null"); } catch(e) { return null; } }
 function getMaint() { return localStorage.getItem("brezers_maint") === "1"; }
 
-function getJeton() {
-  try {
-    const j = JSON.parse(localStorage.getItem("brezers_jeton_" + currentUser) || "null");
-    const today = new Date().toDateString();
-    if (!j || j.date !== today) return { date: today, amount: 1000 };
-    return j;
-  } catch(e) { return { date: new Date().toDateString(), amount: 1000 }; }
-}
-function saveJeton(j) { localStorage.setItem("brezers_jeton_" + currentUser, JSON.stringify(j)); }
-function updateJetonUI() {
-  const el = document.getElementById("jetonDisplay");
-  if (el) el.textContent = "🪙 " + getJeton().amount;
-}
-function addJeton(amount) {
-  const j = getJeton();
-  j.amount += amount;
-  if (j.amount < 0) j.amount = 0;
-  saveJeton(j);
-  updateJetonUI();
-  return j.amount;
-}
-
 function escapeHtml(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
@@ -626,38 +468,23 @@ function addTermLog(msg, type = "info") {
   if (term.children.length > 50) term.removeChild(term.firstChild);
 }
 
-const AudioContext = window.AudioContext || window.webkitAudioContext;
-let audioCtx;
-function playSound(type) {
-  try {
-    if (!audioCtx) audioCtx = new AudioContext();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    
-    if (type === "success") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
-      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-    } else if (type === "error") {
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(200, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.3);
-    } else if (type === "click") {
-      osc.type = "square";
-      osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-    }
-  } catch(e) {}
+function openModal(title, html, buttons = []) {
+  const back = document.getElementById("modalBack");
+  const content = document.getElementById("modalContent");
+  content.innerHTML = `<h3>${escapeHtml(title)}</h3>${html}<div class="modal-actions"></div>`;
+  const actions = content.querySelector(".modal-actions");
+  buttons.forEach(b => {
+    const btn = document.createElement("button");
+    btn.textContent = b.label;
+    if (b.primary) btn.className = "primary";
+    btn.addEventListener("click", () => { if (b.action) b.action(); back.classList.remove("show"); });
+    actions.appendChild(btn);
+  });
+  back.classList.add("show");
 }
+document.getElementById("modalBack").addEventListener("click", (e) => {
+  if (e.target.id === "modalBack") e.target.classList.remove("show");
+});
 
 let currentUser = null;
 let currentIsAdmin = false;
@@ -823,7 +650,6 @@ function showMainSite() {
   if (getMaint() && !currentIsAdmin) {
     document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#ffc107;font-size:22px;text-align:center;padding:20px;flex-direction:column;gap:15px;"><div style="font-size:60px;">🔧</div><div>Site bakımda. Lütfen sonra tekrar dene.</div></div>';
   }
-  startMusicOnLogin();
 }
 
 function applyTheme(t) {
@@ -888,7 +714,6 @@ document.getElementById("topLogout").addEventListener("click", logout);
 
 document.querySelectorAll(".menu-item[data-type]").forEach(btn => {
   btn.addEventListener("click", () => {
-    playSound("click");
     const type = btn.dataset.type;
     document.querySelectorAll(".menu-item").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
@@ -897,7 +722,6 @@ document.querySelectorAll(".menu-item[data-type]").forEach(btn => {
     if (type === "favorites") return openFavorites();
     if (type === "profile") return openProfile();
     if (type === "compare") return openCompare();
-    if (type === "bulk") return openBulk();
     if (type === "theme") return openTheme();
     if (type === "devices") return openDevices();
     if (type === "settings") return openSettings();
@@ -905,12 +729,6 @@ document.querySelectorAll(".menu-item[data-type]").forEach(btn => {
     if (type === "admin_logs") return openAdminLogs();
     if (type === "admin_announce") return openAdminAnnounce();
     if (type === "admin_maintenance") return openAdminMaint();
-    if (type === "kumarhane") return openKumarhane();
-    if (type === "games") return openGames();
-    if (type === "reaction") return openReaction();
-    if (type === "ihbar") return openIhbar();
-    if (type === "mobese") return openMobese();
-    if (type === "ccchecker") return openCCChecker();
     if (ENDPOINTS[type]) return openPanel(type);
   });
 });
@@ -993,7 +811,6 @@ async function smartFetch(url, options = {}) {
 async function runQuery(type) {
   if (!checkQuota()) return;
   addTermLog(`Sorgu başlatıldı: ${type.toUpperCase()}`, "info");
-  playSound("click");
   
   const ep = ENDPOINTS[type];
   const resultArea = document.getElementById("resultArea");
@@ -1006,20 +823,9 @@ async function runQuery(type) {
   
   if (type === "adsoyad") {
     if (!values.ad || !values.soyad) { resultArea.innerHTML = '<div class="error-txt">Ad ve Soyad zorunlu.</div>'; return; }
-  } else if (type === "logurl") {
-    if (!values.url) { resultArea.innerHTML = '<div class="error-txt">Domain / URL gerekli.</div>'; return; }
-    values.url = values.url.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-  } else if (type === "siteapi") {
-    if (!values.domain) { resultArea.innerHTML = '<div class="error-txt">Site adresi gerekli.</div>'; return; }
-  } else if (type === "iplogger") {
-    if (!values.hedef) { resultArea.innerHTML = '<div class="error-txt">Hedef site gerekli.</div>'; return; }
-  } else if (["meme", "yarak"].includes(type)) {
+  } else if (["meme", "yarak", "am"].includes(type)) {
     values.tc = values.tc.replace(/\D/g, "");
     if (values.tc.length !== 11) { resultArea.innerHTML = '<div class="error-txt">TC 11 haneli olmalı.</div>'; return; }
-  } else if (type === "am") {
-    values.tc = values.tc.replace(/\D/g, "");
-    if (values.tc.length !== 11) { resultArea.innerHTML = '<div class="error-txt">TC 11 haneli olmalı.</div>'; return; }
-    if (!values.renk) { resultArea.innerHTML = '<div class="error-txt">Lütfen bir renk gir.</div>'; return; }
   } else {
     const first = ep.inputs[0].id;
     if (!values[first]) { resultArea.innerHTML = '<div class="error-txt">Lütfen alanı doldur.</div>'; return; }
@@ -1033,133 +839,29 @@ async function runQuery(type) {
     }
   }
 
-  if (type === "siteapi") {
-    let domain = values.domain.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split("/")[0];
-    if (!domain) { resultArea.innerHTML = '<div class="error-txt">Geçerli bir domain gir.</div>'; return; }
-
-    resultArea.innerHTML = '<div class="loading">⏳ İstihbarat toplanıyor, API uç noktaları test ediliyor... (5-10 saniye)</div>';
-    btn.disabled = true;
-
-    try {
-      let ipInfo = "Bilinmiyor";
-      let isCloudflare = false;
-      try {
-        const dnsRes = await fetch(`https://dns.google/resolve?name=${domain}&type=A`);
-        const dnsData = await dnsRes.json();
-        if (dnsData.Answer && dnsData.Answer.length > 0) {
-          const ip = dnsData.Answer[dnsData.Answer.length - 1].data;
-          ipInfo = ip;
-          if (ip.startsWith("104.") || ip.startsWith("172.67") || ip.startsWith("188.114")) isCloudflare = true;
-        }
-      } catch(e) {}
-
-      const commonPaths = ["/api", "/v1", "/api/v1", "/graphql", "/swagger.json", "/openapi.json", "/.well-known/security.txt"];
-      let foundEndpoints = [];
-      
-      for (let path of commonPaths) {
-        try {
-          const testUrl = `https://${domain}${path}`;
-          const proxyUrl = `https://api.cors.lol/?url=${encodeURIComponent(testUrl)}`;
-          const res = await fetch(proxyUrl, { method: "HEAD", headers: { "Accept": "*/*" } });
-          if (res.status === 200 || res.status === 401 || res.status === 403) {
-            foundEndpoints.push(`https://${domain}${path} (HTTP ${res.status})`);
-          }
-        } catch(e) {}
-      }
-
-      const intel = {
-        "Domain": domain,
-        "IP Adresi": ipInfo,
-        "Cloudflare / WAF": isCloudflare ? "Evet (Korumalı)" : "Hayır (Doğrudan Erişim)",
-        "Bulunan API / Uç Noktalar": foundEndpoints.length > 0 ? foundEndpoints.join("\n") : "Açık uç nokta bulunamadı (403/404 dönüyor veya kapalı)",
-        "Güvenlik Notu": "Bu araç sadece açık kaynak istihbaratı (OSINT) toplar."
-      };
-
-      renderResult(intel, true, 200, type);
-      playSound("success");
-    } catch(err) {
-      resultArea.innerHTML = `<div class="error-txt">İstihbarat toplanırken hata oluştu: ${escapeHtml(err.message)}</div>`;
-      playSound("error");
-    } finally {
-      btn.disabled = false;
-    }
-    return;
-  }
-
-  if (type === "iplogger") {
-    let hedef = values.hedef;
-    if (!hedef.startsWith("http")) hedef = "https://" + hedef;
-    
-    const baseUrl = window.location.href.split('#')[0].split('?')[0];
-    const logLink = `${baseUrl}?iplogger=true&redirect=${encodeURIComponent(hedef)}`;
-    
-    const html = `
-      <div class="result-box" style="text-align:center; padding: 30px;">
-        <h3 style="color:var(--accent); margin-bottom: 15px;">🔗 Takip Linkiniz Hazır!</h3>
-        <p style="color:#b8c4d4; margin-bottom: 20px;">Bu linki kime atarsanız, tıkladığı anda IP ve konum bilgileri sisteminize (loglara) düşecektir.</p>
-        <input type="text" value="${logLink}" readonly style="width:100%; padding:15px; background:#0a0f19; color:#4caf50; border:1px solid var(--accent); border-radius:8px; font-size:16px; text-align:center; margin-bottom:15px;" id="logLinkInput">
-        <button class="head-btn" onclick="navigator.clipboard.writeText('${logLink}'); toast('Link Kopyalandı', 'ok');" style="padding: 12px 30px; font-size: 16px;">📋 Linki Kopyala</button>
-        <p style="color:#ff5252; font-size:12px; margin-top:20px;">⚠️ Not: Bu tamamen eğitim/istihbarat amaçlı bir simülasyondur.</p>
-      </div>
-    `;
-    renderResult({}, true, 200, "iplogger");
-    document.getElementById("resultArea").innerHTML = html;
-    playSound("success");
-    return;
-  }
-
-  // Eğlence sorguları
   if (["meme", "yarak", "am"].includes(type)) {
     let fakeData = {};
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
     if (type === "meme") {
       const bedenler = ["75A","75B","80A","80B","80C","85A","85B","85C","85D","90B","90C","90D","95C","95D","95E","100D","100E","105E"];
       const secilen = bedenler[rand(0, bedenler.length - 1)];
-      fakeData = {
-        "TC": values.tc,
-        "Meme Bedeni": secilen,
-        "Tahmini Göğüs Altı (cm)": secilen.slice(0,2),
-        "Tahmini Cup": secilen.slice(2)
-      };
+      fakeData = { "TC": values.tc, "Meme Bedeni": secilen, "Tahmini Göğüs Altı (cm)": secilen.slice(0,2), "Tahmini Cup": secilen.slice(2) };
     } else if (type === "yarak") {
       const cm = rand(8, 22);
-      fakeData = {
-        "TC": values.tc,
-        "Uzunluk (cm)": cm,
-        "Çap (cm)": (Math.random() * 2.5 + 2.5).toFixed(1),
-        "Durum": cm > 16 ? "Maşallah" : cm > 12 ? "Ortalama" : "Geliştirilmeli"
-      };
+      fakeData = { "TC": values.tc, "Uzunluk (cm)": cm, "Çap (cm)": (Math.random() * 2.5 + 2.5).toFixed(1), "Durum": cm > 16 ? "Maşallah" : cm > 12 ? "Ortalama" : "Geliştirilmeli" };
     } else if (type === "am") {
-      const renk = (values.renk || "").toLowerCase();
-      const renkMap = {
-        "pembe": "Klasik pembe, sağlıklı görünüm 🌸",
-        "kahverengi": "Doğal kahverengi ton 🌰",
-        "siyah": "Egzotik siyah ton 🖤",
-        "kırmızı": "Canlı kırmızı, enerjik 💋",
-        "beyaz": "Nadir beyaz ton, özel 🤍",
-        "mor": "Mor, sıra dışı 💜",
-        "sarı": "Sarı, dikkat çekici 💛",
-        "yeşil": "Yeşil, doğal 💚"
-      };
-      fakeData = {
-        "TC": values.tc,
-        "Girilen Renk": values.renk,
-        "Yorum": renkMap[renk] || "Bu renk pek yaygın değil, ilginç bir seçim!"
-      };
+      const renkler = ["pembe","kahverengi","siyah","kırmızı","beyaz","mor","sarı","yeşil"];
+      const secilen = renkler[rand(0, renkler.length - 1)];
+      fakeData = { "TC": values.tc, "Renk": secilen, "Yorum": "Doğal " + secilen + " ton, sağlıklı görünüm." };
     }
-
     renderResult(fakeData, true, 200, type);
     incQuota();
     toast("Sorgu tamamlandı", "ok");
-    playSound("success");
     return;
   }
 
-  let url = "";
-  if (ep.custom) {
-    url = ep.url(values);
-  } else if (type === "adsoyad") {
+  let url;
+  if (type === "adsoyad") {
     url = `${API_BASE}/adsoyad?ad=${encodeURIComponent(values.ad)}&soyad=${encodeURIComponent(values.soyad)}`;
     if (values.il) url += `&il=${encodeURIComponent(values.il)}`;
     if (values.ilce) url += `&ilce=${encodeURIComponent(values.ilce)}`;
@@ -1174,7 +876,6 @@ async function runQuery(type) {
   if (cache[cacheKey] && Date.now() - cache[cacheKey].ts < 5 * 60 * 1000) {
     toast("Önbellekten gösteriliyor", "ok");
     renderResult(cache[cacheKey].data, true, 200, type);
-    playSound("success");
     return;
   }
 
@@ -1197,12 +898,10 @@ async function runQuery(type) {
     
     renderResult(data, true, 200, type);
     addTermLog(`Sorgu başarılı: ${type.toUpperCase()}`, "info");
-    playSound("success");
     refreshSession();
   } catch(err) {
     resultArea.innerHTML = `<div class="error-txt">${escapeHtml(err.message)}</div>`;
     addTermLog(`Sorgu hatası: ${type.toUpperCase()} - ${err.message}`, "err");
-    playSound("error");
   } finally { btn.disabled = false; }
 }
 
@@ -1283,27 +982,8 @@ function renderResult(data, ok, status, type) {
 
 function buildNiceView(data, type) {
   const payload = extractPayload(data);
-  if (type === "vesika") return renderVesika(payload, data);
-  if (type === "sgk") return renderKeyValue(payload, "SGK Kaydı");
-  if (type === "api") return renderKeyValue(payload, "Site İstihbaratı");
   if (["meme", "yarak", "am"].includes(type)) return renderKeyValue(payload, null);
-  if (type === "logurl") return renderGeneric(payload);
   return renderGeneric(payload);
-}
-
-function renderVesika(payload, full) {
-  if (!payload || typeof payload !== "object") return `<pre>${escapeHtml(JSON.stringify(full, null, 2))}</pre>`;
-  const b64 = payload.vesika || payload.image || payload.resim || "";
-  const tc = payload.tc || "";
-  if (!b64) return renderKeyValue(payload, "Vesika");
-  const src = b64.startsWith("data:") ? b64 : "data:image/jpeg;base64," + b64;
-  return `<div class="vesika-wrap">
-    <div class="vesika-tc">TC: ${escapeHtml(tc)}</div>
-    <img src="${src}" alt="Vesika">
-    <div style="margin-top:14px;">
-      <a href="${src}" download="vesika_${escapeHtml(tc)}.jpg" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;">⬇ Vesikayı İndir</a>
-    </div>
-  </div>`;
 }
 
 function renderKeyValue(obj, title) {
@@ -1474,7 +1154,6 @@ function openTheme() {
   setPanelHeader("🎨", "Tema");
   const qBox = document.getElementById("queryBox");
   const cur = localStorage.getItem("brezers_theme") || "blue";
-  const snd = localStorage.getItem("brezers_sound") === "1";
   qBox.innerHTML = `
     <label>Tema Rengi</label>
     <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
@@ -1484,15 +1163,9 @@ function openTheme() {
       <button class="head-btn" data-theme="matrix" style="${cur==='matrix'?'border-color:var(--accent);color:var(--accent);':''}">🟩 Matrix</button>
       <button class="head-btn" data-theme="cyberpunk" style="${cur==='cyberpunk'?'border-color:var(--accent);color:var(--accent);':''}">🟨 Cyberpunk</button>
       <button class="head-btn" data-theme="red" style="${cur==='red'?'border-color:var(--accent);color:var(--accent);':''}">🔴 Kırmızı</button>
-    </div>
-    <label>Bildirim Sesi</label>
-    <div style="margin-bottom:16px;"><label style="display:inline-flex;align-items:center;gap:8px;color:#b8c4d4;"><input type="checkbox" id="soundToggle" ${snd?'checked':''} style="width:auto;"> Sorgu bitince ses çal</label></div>`;
+    </div>`;
   qBox.querySelectorAll("[data-theme]").forEach(b => {
     b.addEventListener("click", () => { applyTheme(b.dataset.theme); toast("Tema: " + b.dataset.theme, "ok"); openTheme(); });
-  });
-  document.getElementById("soundToggle").addEventListener("change", (e) => {
-    localStorage.setItem("brezers_sound", e.target.checked ? "1" : "0");
-    toast("Ses " + (e.target.checked ? "açık" : "kapalı"), "ok");
   });
   document.getElementById("resultArea").innerHTML = "";
 }
@@ -1531,63 +1204,6 @@ function openSettings() {
     saveHistory(all); toast("Geçmiş silindi", "ok"); updateStats();
   });
   document.getElementById("logoutBtn").addEventListener("click", logout);
-}
-
-function openBulk() {
-  setPanelHeader("📦", "Toplu Sorgu");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <label>Tip</label>
-    <select id="bulkType">
-      <option value="tc">TC Sorgu</option>
-      <option value="aile">Aile</option>
-      <option value="sulale">Sülale</option>
-      <option value="cocuk">Çocuklar</option>
-      <option value="adres">Adres</option>
-      <option value="tcgsm">TC → GSM</option>
-      <option value="isyeri">İşyeri</option>
-      <option value="vesika">Vesika</option>
-      <option value="sgk">SGK</option>
-    </select>
-    <label>TC Listesi (virgül veya satır ile ayır)</label>
-    <textarea id="bulkList" rows="6" placeholder="12345678901, 10987654321&#10;11111111111"></textarea>
-    <div class="bulk-note">⚠ Her TC ayrı sorgu sayılır, günlük 100 hakkından düşer.</div>
-    <button class="btn-query" id="bulkRun">TOPLU SORGULA</button>`;
-  document.getElementById("resultArea").innerHTML = "";
-  document.getElementById("bulkRun").addEventListener("click", runBulk);
-}
-
-async function runBulk() {
-  const type = document.getElementById("bulkType").value;
-  const raw = document.getElementById("bulkList").value;
-  const list = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
-  if (!list.length) { toast("Liste boş", "err"); return; }
-  const ep = ENDPOINTS[type];
-  const resultArea = document.getElementById("resultArea");
-  resultArea.innerHTML = '<div class="loading">⏳ Toplu sorgu başladı...</div>';
-  const results = [];
-  for (let i = 0; i < list.length; i++) {
-    if (!checkQuota()) break;
-    const val = list[i].replace(/\D/g, "");
-    const values = {}; values[ep.inputs[0].id] = val;
-    try {
-      const url = ep.custom ? ep.url(values) : `${API_BASE}${ep.path(values)}?key=${API_KEY}`;
-      const result = await smartFetch(url);
-      results.push({ tc: val, data: result.data });
-      incQuota();
-      const logs = getLogs();
-      logs.push({ user: currentUser, type, values, ts: Date.now(), status: "ok" });
-      saveLogs(logs);
-    } catch(e) { results.push({ tc: val, error: e.message }); }
-    resultArea.innerHTML = `<div class="loading">⏳ ${i+1}/${list.length} işlendi...</div>`;
-  }
-  let html = '<div class="result-box"><table class="result-table"><thead><tr><th>TC</th><th>Sonuç</th></tr></thead><tbody>';
-  results.forEach(r => {
-    html += `<tr><td>${escapeHtml(r.tc)}</td><td><pre style="margin:0;font-size:12px;">${escapeHtml(JSON.stringify(r.data || r.error, null, 2))}</pre></td></tr>`;
-  });
-  html += "</tbody></table></div>";
-  resultArea.innerHTML = html;
-  playSound("success"); updateStats(); updateQuotaUI();
 }
 
 function openCompare() {
@@ -1704,655 +1320,28 @@ function openAdminMaint() {
   });
 }
 
-// ---- KUMARHANE ----
-function openKumarhane() {
-  setPanelHeader("🎰", "Kumarhane");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-      <div style="font-size:20px;color:var(--accent);font-weight:700;">Bakiye: <span id="jetonDisplay">🪙 ${getJeton().amount}</span></div>
-      <button class="head-btn" id="jetonYenile">🔄 Günlük Jeton Yenile</button>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <button class="head-btn" onclick="openSlot('seker')" style="padding:20px;font-size:16px;border-color:#ff69b4;color:#ff69b4;">🍭 Şeker Diyarı</button>
-      <button class="head-btn" onclick="openSlot('tanri')" style="padding:20px;font-size:16px;border-color:#00ffff;color:#00ffff;">⚡ Tanrılar Kapısı</button>
-      <button class="head-btn" onclick="openSlot('oluler')" style="padding:20px;font-size:16px;border-color:#8a2be2;color:#8a2be2;">📜 Ölüler Kitabı</button>
-      <button class="head-btn" onclick="openSlot('olum')" style="padding:20px;font-size:16px;border-color:#ff4500;color:#ff4500;">💀 Ölüm Ya Da Hayat</button>
-    </div>`;
-  document.getElementById("resultArea").innerHTML = "";
-  document.getElementById("jetonYenile").addEventListener("click", () => {
-    const j = getJeton();
-    j.amount = 1000;
-    saveJeton(j);
-    updateJetonUI();
-    toast("Jetonlar 1000'e yenilendi", "ok");
-  });
-}
-
-const SLOT_CONFIGS = {
-  seker: { name: "Şeker Diyarı", symbols: ["🍬","🍭","🍫","🧁","🍩","🍒","7️⃣"], colors: ["#ff69b4","#ff1493","#8b4513","#fff","#d2691e","#ff0000","#ffd700"] },
-  tanri: { name: "Tanrılar Kapısı", symbols: ["⚡","🔱","🏛️","💎","🔥","👑","7️⃣"], colors: ["#00ffff","#ffd700","#fff","#00bfff","#ff4500","#ffd700","#ffd700"] },
-  oluler: { name: "Ölüler Kitabı", symbols: ["📜","💀","🔮","🏺","💎","🦂","7️⃣"], colors: ["#f5deb3","#fff","#8a2be2","#cd853f","#00bfff","#ff0000","#ffd700"] },
-  olum: { name: "Ölüm Ya Da Hayat", symbols: ["💀","🤠","🔫","🐎","🍺","💰","7️⃣"], colors: ["#fff","#8b4513","#696969","#a0522d","#ffd700","#ffd700","#ffd700"] }
-};
-
-function openSlot(key) {
-  const cfg = SLOT_CONFIGS[key];
-  if (!cfg) return;
-  setPanelHeader("🎰", cfg.name);
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <div class="slot-container">
-      <div class="slot-header">
-        <h2 class="slot-title">${cfg.name}</h2>
-        <div style="font-size:16px;color:#ffd700;margin-top:5px;">Bakiye: <span id="jetonDisplay" style="font-weight:900;">🪙 ${getJeton().amount}</span></div>
-        <div style="font-size:12px;color:#aaa;margin-top:5px;">Bahis: 10 jeton / Spin</div>
-      </div>
-      <div class="slot-grid" id="slotGrid">
-        ${Array(15).fill(0).map((_, i) => `<div class="slot-cell" id="cell_${i}"></div>`).join("")}
-      </div>
-      <div style="text-align:center;">
-        <button class="spin-btn" id="spinBtn">🎰 ÇEVİR 🎰</button>
-      </div>
-      <div class="slot-win-msg" id="slotMsg"></div>
-      <div class="slot-multiplier-area">
-        <div class="slot-multiplier">🔥 500x'e kadar çarpan 🔥</div>
-        <button class="head-btn" onclick="openKumarhane()" style="border-color:#ffd700;color:#ffd700;">← Geri Dön</button>
-      </div>
-    </div>`;
-  
-  for(let i=0; i<15; i++) {
-    document.getElementById("cell_" + i).textContent = cfg.symbols[Math.floor(Math.random()*cfg.symbols.length)];
-  }
-
-  document.getElementById("resultArea").innerHTML = "";
-  document.getElementById("spinBtn").addEventListener("click", () => spinSlot(key));
-}
-
-function spinSlot(key) {
-  const cfg = SLOT_CONFIGS[key];
-  const j = getJeton();
-  if (j.amount < 10) { toast("Yetersiz jeton!", "err"); return; }
-  addJeton(-10);
-  playSound("click");
-  
-  const btn = document.getElementById("spinBtn");
-  const msg = document.getElementById("slotMsg");
-  btn.disabled = true;
-  msg.textContent = "";
-  
-  document.querySelectorAll(".slot-cell").forEach(c => c.classList.remove("win"));
-
-  let spins = 0;
-  const interval = setInterval(() => {
-    for (let i = 0; i < 15; i++) {
-      document.getElementById("cell_" + i).textContent = cfg.symbols[Math.floor(Math.random()*cfg.symbols.length)];
+// PRELOADER
+(function preload() {
+  const bar = document.getElementById("preBar");
+  const txt = document.getElementById("preText");
+  const steps = ["Bağlantı kuruluyor...", "API doğrulanıyor...", "Güvenlik katmanı yükleniyor...", "Sistem hazır!"];
+  let p = 0, s = 0;
+  const iv = setInterval(() => {
+    p += 5; bar.style.width = p + "%";
+    if (p === 25 || p === 50 || p === 75 || p === 100) { txt.textContent = steps[s++]; }
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+        if (loadSession()) showMainSite();
+        else authScreen.style.display = "flex";
+      }, 400);
     }
-    spins++;
-    if (spins > 12) {
-      clearInterval(interval);
-      const finalGrid = [];
-      for (let i = 0; i < 15; i++) {
-        const sym = cfg.symbols[Math.floor(Math.random()*cfg.symbols.length)];
-        finalGrid.push(sym);
-        document.getElementById("cell_" + i).textContent = sym;
-      }
-      
-      let winAmount = 0;
-      const winningCells = new Set();
-      
-      const checkStraight = (arr) => {
-        if(finalGrid[arr[0]] === finalGrid[arr[1]] && finalGrid[arr[0]] === finalGrid[arr[2]]) {
-          winAmount += 30;
-          arr.forEach(i => winningCells.add(i));
-        }
-      };
+  }, 30);
+})();
 
-      [0,1,2].forEach(c => checkStraight([0*5+c, 0*5+c+1, 0*5+c+2]));
-      [0,1,2].forEach(c => checkStraight([1*5+c, 1*5+c+1, 1*5+c+2]));
-      [0,1,2].forEach(c => checkStraight([2*5+c, 2*5+c+1, 2*5+c+2]));
-      for(let c=0; c<5; c++) checkStraight([0*5+c, 1*5+c, 2*5+c]);
-
-      let scatterCount = finalGrid.filter(s => s === "7️⃣").length;
-      if (scatterCount >= 3) {
-        winAmount += 100;
-        msg.innerHTML += `<br><span style="color:#00ffff;font-size:18px;">✨ ${scatterCount}x SCATTER! +100 Jeton ✨</span>`;
-      }
-
-      if (winAmount > 0) {
-        winningCells.forEach(idx => document.getElementById("cell_" + idx).classList.add("win"));
-        addJeton(winAmount);
-        msg.innerHTML += `<br>🎉 KAZANDIN! +${winAmount} Jeton 🎉`;
-        msg.style.color = "#4caf50";
-        playSound("success");
-      } else {
-        msg.innerHTML = `😞 Kaybettin. Tekrar dene!`;
-        msg.style.color = "#ff5252";
-        playSound("error");
-      }
-      btn.disabled = false;
-    }
-  }, 80);
-}
-
-// ---- MİNİ OYUNLAR ----
-function openGames() {
-  setPanelHeader("🎮", "Mini Oyunlar");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <button class="head-btn" onclick="playCoinFlip()" style="padding:20px;font-size:16px;">🪙 Yazı Tura (2x)</button>
-      <button class="head-btn" onclick="playGuessNumber()" style="padding:20px;font-size:16px;">🔢 Sayı Tahmin (5x)</button>
-      <button class="head-btn" onclick="playRoulette()" style="padding:20px;font-size:16px;">🎡 Rulet (2x)</button>
-      <button class="head-btn" onclick="openReaction()" style="padding:20px;font-size:16px;">⚡ Reaksiyon Testi</button>
-    </div>
-    <div id="gameMsg" style="margin-top:20px; text-align:center; font-size:18px; color:var(--accent);"></div>`;
-  document.getElementById("resultArea").innerHTML = "";
-}
-
-window.playCoinFlip = () => {
-  if (getJeton().amount < 10) { toast("Yetersiz jeton!", "err"); return; }
-  addJeton(-10);
-  const msg = document.getElementById("gameMsg");
-  msg.innerHTML = "🪙 Havaya atılıyor...";
-  setTimeout(() => {
-    const result = Math.random() < 0.5 ? "Yazı" : "Tura";
-    const win = Math.random() < 0.5;
-    if (win) { addJeton(20); msg.innerHTML = `🪙 Sonuç: <b>${result}</b> — Kazandın! +20 🪙`; playSound("success"); }
-    else { msg.innerHTML = `🪙 Sonuç: <b>${result}</b> — Kaybettin! -10 🪙`; playSound("error"); }
-  }, 1000);
-};
-
-window.playGuessNumber = () => {
-  if (getJeton().amount < 10) { toast("Yetersiz jeton!", "err"); return; }
-  const guess = prompt("1 ile 10 arasında bir sayı tahmin et:");
-  if (!guess) return;
-  addJeton(-10);
-  const msg = document.getElementById("gameMsg");
-  const target = Math.floor(Math.random() * 10) + 1;
-  if (parseInt(guess) === target) { addJeton(50); msg.innerHTML = `🎯 Doğru! Sayı <b>${target}</b> idi. +50 🪙`; playSound("success"); }
-  else { msg.innerHTML = `❌ Yanlış! Sayı <b>${target}</b> idi. -10 🪙`; playSound("error"); }
-};
-
-window.playRoulette = () => {
-  if (getJeton().amount < 10) { toast("Yetersiz jeton!", "err"); return; }
-  const choice = prompt("Kırmızı (K) mi Siyah (S) mi? (K/S):").toUpperCase();
-  if (choice !== "K" && choice !== "S") { toast("Geçersiz seçim", "err"); return; }
-  addJeton(-10);
-  const msg = document.getElementById("gameMsg");
-  msg.innerHTML = "🎡 Rulet dönüyor...";
-  setTimeout(() => {
-    const result = Math.random() < 0.5 ? "K" : "S";
-    if (choice === result) { addJeton(20); msg.innerHTML = `🎡 Sonuç: <b>${result === "K" ? "Kırmızı" : "Siyah"}</b> — Kazandın! +20 🪙`; playSound("success"); }
-    else { msg.innerHTML = `🎡 Sonuç: <b>${result === "K" ? "Kırmızı" : "Siyah"}</b> — Kaybettin! -10 🪙`; playSound("error"); }
-  }, 1000);
-};
-
-// ---- REAKSİYON TESTİ ----
-function openReaction() {
-  setPanelHeader("⚡", "Reaksiyon Testi");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <div class="reaction-box" id="reactionBox" onclick="startReaction()">
-      <h2 id="reactionText">Tıkla ve Başla</h2>
-      <p style="color:#8a94a6;">Ekran yeşile döndüğünde hemen tıkla!</p>
-    </div>`;
-  document.getElementById("resultArea").innerHTML = "";
-}
-
-let reactionStart = 0;
-let reactionTimer = null;
-let reactionState = 0;
-
-window.startReaction = () => {
-  const box = document.getElementById("reactionBox");
-  const txt = document.getElementById("reactionText");
-  
-  if (reactionState === 1) {
-    clearTimeout(reactionTimer);
-    box.style.background = "rgba(255, 82, 82, 0.2)";
-    txt.innerHTML = "Çok Erken!<br><span style='font-size:16px;'>Yeniden başlatmak için tıkla.</span>";
-    reactionState = 0;
-    return;
-  }
-  
-  if (reactionState === 2) {
-    const time = Date.now() - reactionStart;
-    box.style.background = "rgba(11, 18, 30, 0.9)";
-    txt.innerHTML = `⚡ Reaksiyon: ${time} ms<br><span style='font-size:16px;color:#8a94a6;'>Tekrar denemek için tıkla.</span>`;
-    reactionState = 0;
-    return;
-  }
-
-  reactionState = 1;
-  box.style.background = "rgba(255, 193, 7, 0.2)";
-  txt.innerHTML = "Hazır ol...";
-  
-  const delay = Math.random() * 3000 + 1000;
-  reactionTimer = setTimeout(() => {
-    reactionState = 2;
-    box.style.background = "rgba(76, 175, 80, 0.4)";
-    txt.innerHTML = "TIKLA!";
-    reactionStart = Date.now();
-  }, delay);
-};
-
-// ---- İHBAR SİSTEMİ ----
-function openIhbar() {
-  setPanelHeader("🚨", "İhbar Sistemi");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <label>İhbarda Bulunulan Kişinin Adı Soyadı</label>
-    <input type="text" id="ihbarAd" placeholder="Ad Soyad">
-    <label>TC Kimlik No</label>
-    <input type="text" id="ihbarTc" placeholder="11 haneli TC" maxlength="11">
-    <label>Telefon No</label>
-    <input type="text" id="ihbarTel" placeholder="05XXXXXXXXX">
-    <label>Adres</label>
-    <textarea id="ihbarAdres" rows="2" placeholder="Açık adres..."></textarea>
-    <label>İhbar Nedeni</label>
-    <select id="ihbarNeden">
-      <option value="Uyuşturucu Ticareti">Uyuşturucu Ticareti</option>
-      <option value="Silah Kaçakçılığı">Silah Kaçakçılığı</option>
-      <option value="Dolandırıcılık">Dolandırıcılık</option>
-      <option value="Tehdit / Şantaj">Tehdit / Şantaj</option>
-      <option value="Diğer">Diğer</option>
-    </select>
-    <label>Ek Açıklama</label>
-    <textarea id="ihbarAciklama" rows="3" placeholder="Olayı kısaca anlatın..."></textarea>
-    <button class="btn-query" id="ihbarGonder" style="background:linear-gradient(135deg, #b30000, #ff5252); width:100%; margin-top:10px;">🚨 İHBARI GÖNDER</button>
-    <div id="ihbarSonuc" style="margin-top:20px; text-align:center; font-size:18px; font-weight:bold;"></div>
-  `;
-  document.getElementById("resultArea").innerHTML = "";
-  
-  document.getElementById("ihbarGonder").addEventListener("click", () => {
-    const ad = document.getElementById("ihbarAd").value.trim();
-    const tc = document.getElementById("ihbarTc").value.trim();
-    const tel = document.getElementById("ihbarTel").value.trim();
-    const adres = document.getElementById("ihbarAdres").value.trim();
-    const neden = document.getElementById("ihbarNeden").value;
-    const aciklama = document.getElementById("ihbarAciklama").value.trim();
-    
-    if (!ad || !tc || !adres) {
-      document.getElementById("ihbarSonuc").innerHTML = '<span style="color:#ff5252;">Lütfen en az Ad Soyad, TC ve Adres alanlarını doldurun.</span>';
-      return;
-    }
-    
-    const btn = document.getElementById("ihbarGonder");
-    const sonuc = document.getElementById("ihbarSonuc");
-    btn.disabled = true;
-    btn.textContent = "İletiliyor...";
-    sonuc.innerHTML = '<span style="color:#ffc107;">Sistem sorgulanıyor, kayıt oluşturuluyor...</span>';
-    playSound("click");
-    
-    setTimeout(() => {
-      const logs = getLogs();
-      logs.push({ 
-        user: currentUser, 
-        type: "ihbar", 
-        values: { ad, tc, tel, adres, neden, aciklama }, 
-        ts: Date.now(), 
-        status: "ok" 
-      });
-      saveLogs(logs);
-      
-      if (typeof addTermLog === "function") {
-        addTermLog(`İhbar kaydedildi: ${ad} / ${neden}`, "err");
-      }
-      playSound("success");
-      
-      sonuc.innerHTML = `
-        <div style="background:rgba(76,175,80,0.1); border:1px solid #4caf50; padding:20px; border-radius:10px;">
-          <h3 style="color:#4caf50; margin-bottom:10px;">✅ İhbarınız Alındı!</h3>
-          <p style="color:#b8c4d4; font-size:14px;">İhbarınız Polis İtiraf ve Yetkili Birimlere başarıyla iletildi.</p>
-          <p style="color:#8a94a6; font-size:12px; margin-top:10px;">Takip No: ${Math.random().toString(36).substring(2, 10).toUpperCase()}</p>
-        </div>
-      `;
-      btn.disabled = false;
-      btn.textContent = "🚨 İHBARI GÖNDER";
-      
-      document.getElementById("ihbarAd").value = "";
-      document.getElementById("ihbarTc").value = "";
-      document.getElementById("ihbarTel").value = "";
-      document.getElementById("ihbarAdres").value = "";
-      document.getElementById("ihbarAciklama").value = "";
-      
-    }, 1500);
-  });
-}
-
-// ---- MOBESE (KAMERA) ----
-function openMobese() {
-  setPanelHeader("📹", "Mobese / Canlı Kamera");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <label>Bölge / Şehir Seç</label>
-    <select id="mobeseSelect" style="width:100%; padding:13px; background:rgba(10,15,25,0.9); border:1px solid rgba(31,42,68,0.9); border-radius:9px; color:#e6e6e6; font-size:14.5px; outline:none; margin-bottom:14px;">
-      <option value="">-- Seçiniz --</option>
-      <optgroup label="Türkiye">
-        <option value="https://opencctv.org/cameras/turkiye/istanbul">İstanbul (Trafik)</option>
-        <option value="https://izle.kayseri.bel.tr">Kayseri (Belediye)</option>
-      </optgroup>
-      <optgroup label="Dünya">
-        <option value="https://opencctv.org/cameras/traffic">Dünya Trafik Kameraları</option>
-        <option value="https://opencctv.org/cameras/united-kingdom/london">Londra</option>
-        <option value="https://opencctv.org/cameras/united-states/houston">Houston</option>
-        <option value="https://opencctv.org/cameras/spain/madrid">Madrid</option>
-      </optgroup>
-    </select>
-    <div style="display:flex; gap:10px;">
-      <button class="btn-query" id="mobeseOpenIframe" style="flex:1;">PANEL İÇİNDE AÇ</button>
-      <button class="btn-query" id="mobeseOpenNewTab" style="flex:1; background:linear-gradient(135deg, #2e7d32, #4caf50);">YENİ SEKMEDE AÇ</button>
-    </div>
-  `;
-  document.getElementById("resultArea").innerHTML = "";
-  
-  document.getElementById("mobeseOpenIframe").addEventListener("click", () => {
-    const url = document.getElementById("mobeseSelect").value;
-    if (!url) { toast("Lütfen bir bölge seçin.", "err"); return; }
-    document.getElementById("resultArea").innerHTML = `
-      <div class="result-box" style="padding:0; height:600px; overflow:hidden; border-radius:12px;">
-        <iframe src="${url}" style="width:100%; height:100%; border:none; background:#000;" allowfullscreen></iframe>
-      </div>
-      <p style="color:#ff5252; font-size:12px; margin-top:10px;">⚠️ Eğer ekran boş geliyorsa, site güvenlik politikası nedeniyle iframe'i engelliyor olabilir. "Yeni Sekmede Aç" butonunu kullanın.</p>
-    `;
-  });
-
-  document.getElementById("mobeseOpenNewTab").addEventListener("click", () => {
-    const url = document.getElementById("mobeseSelect").value;
-    if (!url) { toast("Lütfen bir bölge seçin.", "err"); return; }
-    window.open(url, "_blank");
-  });
-}
-
-// ---- CC CHECKER (SİMÜLASYON) ----
-function openCCChecker() {
-  setPanelHeader("💳", "Brezer Checker");
-  const qBox = document.getElementById("queryBox");
-  qBox.innerHTML = `
-    <div style="background:#111; padding:20px; border-radius:12px; border:1px solid #333; max-width:500px; margin:0 auto;">
-      <div style="text-align:center; margin-bottom:20px;">
-        <div style="font-size:16px; color:#aaa;">Toplam Bakiye</div>
-        <div style="font-size:24px; color:#4caf50; font-weight:bold;">5.00 TL</div>
-      </div>
-      
-      <p style="color:#aaa; font-size:13px; text-align:center; margin-bottom:15px;">
-        Ücretsiz proxy sunucularını <span style="color:#00a8ff; text-decoration:underline; cursor:pointer;">burada</span> paylaştık. Bu proxy'ler düzenli olarak kontrol edilir ve her 10 dakikada bir güncellenir.
-      </p>
-
-      <div class="cc-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div style="width:30px; height:30px; background:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; color:#000; font-weight:bold;">B</div>
-            <div>
-              <div style="font-size:18px; font-weight:bold; line-height:1;">Brezer Checker</div>
-              <div style="font-size:10px; color:#aaa;">Crew</div>
-            </div>
-          </div>
-          <div class="cc-logo">VISA</div>
-        </div>
-        <div class="cc-chip"></div>
-        <div class="cc-num" id="ccDisplayNum">•••• •••• •••• ••••</div>
-        <div class="cc-bottom">
-          <span>Brezer Sorgu → Brezer Checker</span>
-          <span>••/••</span>
-        </div>
-      </div>
-
-      <textarea id="ccData" class="cc-textarea" placeholder="Datayı bu alana giriniz&#10;Örnek: 4444555566667777|01|21|001"></textarea>
-      
-      <div class="cc-btn-group">
-        <button class="cc-btn cc-btn-start" id="ccStartBtn">Başlat</button>
-        <button class="cc-btn cc-btn-stop" id="ccStopBtn">Durdur</button>
-        <button class="cc-btn cc-btn-clear" id="ccClearBtn">Temizle</button>
-      </div>
-
-      <div class="cc-live-box" id="ccLiveBox">
-        <div style="color:#aaa; font-size:12px; margin-bottom:10px;">⚡ Live: 0 | ✅ Checked: 0 | ❌ Bad: 0</div>
-        <div id="ccResults"></div>
-      </div>
-    </div>
-  `;
-  document.getElementById("resultArea").innerHTML = "";
-  
-  // Dinamik Kart Görseli Güncelleme
-  const ccDataInput = document.getElementById("ccData");
-  const ccDisplayNum = document.getElementById("ccDisplayNum");
-  ccDataInput.addEventListener("input", (e) => {
-    const val = e.target.value.split("|")[0].trim();
-    if (val.length > 0) {
-      let masked = val.replace(/(\d{4})(?=\d)/g, "$1 ");
-      ccDisplayNum.textContent = masked;
-    } else {
-      ccDisplayNum.textContent = "•••• •••• •••• ••••";
-    }
-  });
-
-  // Checker Mantığı
-  let isChecking = false;
-  const ccResults = document.getElementById("ccResults");
-  
-  document.getElementById("ccStartBtn").addEventListener("click", async () => {
-    const rawData = ccDataInput.value.trim();
-    if (!rawData) { toast("Lütfen veri girin.", "err"); return; }
-    
-    const lines = rawData.split("\n").map(l => l.trim()).filter(Boolean);
-    isChecking = true;
-    ccResults.innerHTML = "";
-    
-    let checked = 0, bad = 0;
-    
-    for (let i = 0; i < lines.length; i++) {
-      if (!isChecking) { toast("İşlem durduruldu.", "info"); break; }
-      
-      const line = lines[i];
-      const parts = line.split("|");
-      if (parts.length < 4) {
-        ccResults.innerHTML += `<div class="cc-live-item err">❌ Hatalı Format: ${escapeHtml(line)}</div>`;
-        bad++;
-        continue;
-      }
-      
-      const [num, mm, yy, cvv] = parts;
-      const cleanNum = num.replace(/\D/g, "");
-      
-      // Luhn Algoritması
-      let sum = 0, shouldDouble = false;
-      for (let j = cleanNum.length - 1; j >= 0; j--) {
-        let digit = parseInt(cleanNum.charAt(j));
-        if (shouldDouble) { digit *= 2; if (digit > 9) digit -= 9; }
-        sum += digit;
-        shouldDouble = !shouldDouble;
-      }
-      const isValidLuhn = (sum % 10) === 0;
-      
-      // Tarih Kontrolü
-      const currentYear = new Date().getFullYear() % 100;
-      const currentMonth = new Date().getMonth() + 1;
-      const isValidDate = parseInt(yy) > currentYear || (parseInt(yy) === currentYear && parseInt(mm) >= currentMonth);
-      
-      await new Promise(r => setTimeout(r, 500)); // Gecikme simülasyonu
-      
-      if (isValidLuhn && isValidDate && cleanNum.length >= 15) {
-        ccResults.innerHTML += `<div class="cc-live-item">✅ Canlı: ${escapeHtml(line)}</div>`;
-      } else {
-        ccResults.innerHTML += `<div class="cc-live-item err">❌ Ölü: ${escapeHtml(line)}</div>`;
-        bad++;
-      }
-      checked++;
-      
-      const liveBox = document.getElementById("ccLiveBox");
-      liveBox.scrollTop = liveBox.scrollHeight;
-      liveBox.firstElementChild.innerHTML = `⚡ Live: ${checked - bad} | ✅ Checked: ${checked} | ❌ Bad: ${bad}`;
-    }
-    
-    if (isChecking) {
-      toast("Kontrol tamamlandı!", "success");
-      isChecking = false;
-    }
-  });
-
-  document.getElementById("ccStopBtn").addEventListener("click", () => {
-    isChecking = false;
-    toast("Durduruldu.", "err");
-  });
-
-  document.getElementById("ccClearBtn").addEventListener("click", () => {
-    ccDataInput.value = "";
-    ccResults.innerHTML = "";
-    ccDisplayNum.textContent = "•••• •••• •••• ••••";
-    document.getElementById("ccLiveBox").firstElementChild.innerHTML = `⚡ Live: 0 | ✅ Checked: 0 | ❌ Bad: 0`;
-  });
-}
-
-// ---- MÜZİK ÇALAR ----
-const playlist = [
-  { name: "Heijan - Genemi Amcalar (Çirkin Kral)", id: "m9lR4rOn37M" },
-  { name: "ALROCA - El Clasico", id: "odkZ0YRcyo8" }
-];
-
-let currentTrack = 0;
-let isPlaying = false;
-const ytPlayer = document.getElementById("ytPlayer");
-
-function loadTrack(index) {
-  currentTrack = index;
-  const track = playlist[currentTrack];
-  ytPlayer.src = `https://www.youtube.com/embed/${track.id}?autoplay=1&enablejsapi=1&loop=1&playlist=${track.id}`;
-  addTermLog(`Müzik çalıyor: ${track.name}`, "sys");
-}
-
-function startMusicOnLogin() {
-  if (!isPlaying) {
-    loadTrack(0);
-    isPlaying = true;
-  }
-}
-
-document.body.addEventListener("click", function initAudio() {
-  if (!isPlaying) {
-    startMusicOnLogin();
-  }
-  document.body.removeEventListener("click", initAudio);
-});
-
-// ---- GELEN ZİYARETÇİYİ YAKALAMA (IP LOGGER) ----
-async function catchVisitor() {
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get("iplogger") === "true") {
-    const redirectUrl = urlParams.get("redirect") || "https://google.com";
-    
-    document.body.innerHTML = `
-      <div style="display:flex; align-items:center; justify-content:center; height:100vh; background:#05080f; color:#fff; flex-direction:column; font-family:sans-serif;">
-        <div style="font-size:40px; margin-bottom:20px;">⏳</div>
-        <h2 style="margin-bottom:10px;">Güvenli Bağlantı Sağlanıyor...</h2>
-        <p style="color:#8a94a6;">Lütfen bekleyin, yönlendiriliyorsunuz.</p>
-      </div>`;
-      
-    try {
-      const ipRes = await fetch("https://ipapi.co/json/");
-      const ipData = await ipRes.json();
-      console.log("Yakalanan Ziyaretçi:", ipData);
-    } catch(e) {}
-    
-    setTimeout(() => { window.location.href = redirectUrl; }, 2000);
-  }
-}
-catchVisitor();
-
-// ---- MATRIX ARKA PLAN EFEKTİ ----
-const canvas = document.getElementById("matrixCanvas");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
-const fontSize = 14;
-const columns = canvas.width / fontSize;
-const drops = [];
-for (let x = 0; x < columns; x++) drops[x] = 1;
-
-function drawMatrix() {
-  ctx.fillStyle = "rgba(5, 8, 15, 0.05)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#0f0";
-  ctx.font = fontSize + "px monospace";
-  for (let i = 0; i < drops.length; i++) {
-    const text = letters.charAt(Math.floor(Math.random() * letters.length));
-    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-    drops[i]++;
-  }
-}
-setInterval(drawMatrix, 50);
-window.addEventListener("resize", () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
-
-// ---- SİBER YÜKLENİYOR EKRANI ----
-let preProgress = 0;
-const preInterval = setInterval(() => {
-  preProgress += Math.random() * 15;
-  if (preProgress > 100) preProgress = 100;
-  document.getElementById("preBar").style.width = preProgress + "%";
-  
-  const texts = ["Bağlantı kuruluyor...", "Şifreler çözülüyor...", "API'ler test ediliyor...", "Sistem hazır!"];
-  document.getElementById("preText").textContent = texts[Math.floor(preProgress / 33)] || texts[3];
-
-  if (preProgress === 100) {
-    clearInterval(preInterval);
-    setTimeout(() => {
-      document.getElementById("preloader").classList.add("hide");
-    }, 500);
-  }
-}, 150);
-
-function openModal(title, bodyHtml, buttons) {
-  const modalBack = document.getElementById("modalBack");
-  const modalContent = document.getElementById("modalContent");
-  let btns = '<div class="modal-actions">';
-  buttons.forEach((b, i) => btns += `<button class="${b.primary?'primary':''}" data-idx="${i}">${b.label}</button>`);
-  btns += "</div>";
-  modalContent.innerHTML = `<h3>${title}</h3>${bodyHtml}${btns}`;
-  modalBack.classList.add("show");
-  modalContent.querySelectorAll("button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const idx = parseInt(btn.dataset.idx);
-      if (buttons[idx].action) buttons[idx].action();
-      modalBack.classList.remove("show");
-    });
-  });
-}
-document.getElementById("modalBack").addEventListener("click", e => {
-  if (e.target.id === "modalBack") e.target.classList.remove("show");
-});
-
-async function checkCountry() {
-  try {
-    const res = await fetch("https://ipapi.co/json/");
-    const data = await res.json();
-    if (data.country_code === "TR") return false;
-    return true;
-  } catch(e) { return true; }
-}
-
-window.addEventListener("DOMContentLoaded", async () => {
-  const allowed = await checkCountry();
-  if (!allowed) {
-    document.getElementById("blockScreen").classList.add("show");
-    document.getElementById("authScreen").style.display = "none";
-    document.getElementById("mainSite").style.display = "none";
-    document.getElementById("preloader").classList.add("hide");
-    return;
-  }
-  if (loadSession()) showMainSite();
-  else authScreen.style.display = "flex";
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.key === "k") { e.preventDefault(); sidebar.classList.toggle("open"); overlay.classList.toggle("show"); }
-  if (e.ctrlKey && e.key === "Enter") { const b = document.getElementById("queryBtn"); if (b) b.click(); }
-});
+// INIT
+window.addEventListener("beforeunload", refreshSession);
 </script>
 </body>
 </html>
